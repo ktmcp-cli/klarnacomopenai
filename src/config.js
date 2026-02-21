@@ -1,15 +1,15 @@
 import Conf from 'conf';
 
 const config = new Conf({
-  projectName: 'klarnacomopenai-cli',
+  projectName: 'ktmcp-klarnacomopenai',
   schema: {
     apiKey: {
       type: 'string',
       default: ''
     },
-    region: {
+    baseUrl: {
       type: 'string',
-      default: 'us'
+      default: ''
     }
   }
 });
@@ -31,8 +31,7 @@ export function clearConfig() {
 }
 
 export function isConfigured() {
-  const apiKey = config.get('apiKey');
-  return !!apiKey;
+  return !!config.get('apiKey') || !!config.get('baseUrl');
 }
 
 export default config;

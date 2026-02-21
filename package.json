@@ -1,17 +1,14 @@
 {
   "name": "@ktmcp-cli/klarnacomopenai",
   "version": "1.0.0",
-  "description": "CLI for Klarna OpenAI Product API - shopping and product search",
+  "description": "Production-ready CLI for Open AI Klarna product Api",
   "type": "module",
   "main": "src/index.js",
   "bin": {
     "klarnacomopenai": "bin/klarnacomopenai.js"
   },
   "keywords": [
-    "klarna",
-    "shopping",
-    "products",
-    "openai",
+    "klarnacomopenai",
     "cli",
     "api",
     "ktmcp"

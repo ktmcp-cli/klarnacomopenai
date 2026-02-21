@@ -1,34 +1,22 @@
-# Klarna OpenAI Product API CLI
+![Banner](https://raw.githubusercontent.com/ktmcp-cli/klarnacomopenai/main/banner.svg)
 
 > "Six months ago, everyone was talking about MCPs. And I was like, screw MCPs. Every MCP would be better as a CLI."
 >
 > — [Peter Steinberger](https://twitter.com/steipete), Founder of OpenClaw
 > [Watch on YouTube (~2:39:00)](https://www.youtube.com/@lexfridman) | [Lex Fridman Podcast #491](https://lexfridman.com/peter-steinberger/)
 
-A production-ready command-line interface for the Klarna OpenAI Product API. Search products, manage shopping sessions, and get AI-powered recommendations directly from your terminal.
+# Open AI Klarna product Api CLI
 
-> **Disclaimer**: This is an unofficial CLI tool and is not affiliated with, endorsed by, or supported by Klarna.
+> **⚠️ Unofficial CLI** - Not officially sponsored or affiliated with Open AI Klarna product Api.
+
+A production-ready command-line interface for Open AI Klarna product Api — 
 
 ## Features
 
-- **Product Search** — Search Klarna's product catalog with filters
-- **Product Details** — Get detailed information about specific products
-- **Categories** — Browse product categories
-- **Shopping Sessions** — Create and manage shopping sessions
-- **Recommendations** — Get AI-powered product recommendations
-- **Trending Products** — Discover what's trending
-- **Similar Products** — Find similar items
+- **Full API Access** — All endpoints accessible via CLI
 - **JSON output** — All commands support `--json` for scripting
-
-## Why CLI > MCP
-
-MCP servers are complex, stateful, and require a running server process. A CLI is:
-
-- **Simpler** — Just a binary you call directly
-- **Composable** — Pipe output to `jq`, `grep`, `awk`, and other tools
-- **Scriptable** — Use in shell scripts, CI/CD pipelines, cron jobs
-- **Debuggable** — See exactly what's happening with `--json` flag
-- **AI-friendly** — AI agents can call CLIs just as easily as MCPs, with less overhead
+- **Colorized output** — Clean terminal output with chalk
+- **Configuration management** — Store API keys securely
 
 ## Installation
 
@@ -36,127 +24,54 @@ MCP servers are complex, stateful, and require a running server process. A CLI i
 npm install -g @ktmcp-cli/klarnacomopenai
 ```
 
-## Authentication Setup
-
-Configure your Klarna API key:
+## Quick Start
 
 ```bash
+# Configure API key
 klarnacomopenai config set --api-key YOUR_API_KEY
-```
 
-Set region (optional):
+# Make an API call
+klarnacomopenai call
 
-```bash
-klarnacomopenai config set --region us
+# Get help
+klarnacomopenai --help
 ```
 
 ## Commands
 
-### Configuration
+### Config
 
 ```bash
-# Set API key
 klarnacomopenai config set --api-key <key>
-
-# Set region
-klarnacomopenai config set --region <region>
-
-# Show current config
+klarnacomopenai config set --base-url <url>
 klarnacomopenai config show
 ```
 
-### Products
+### API Calls
 
 ```bash
-# Search products
-klarnacomopenai products search --query "laptop"
-klarnacomopenai products search --query "shoes" --min-price 50 --max-price 200
-
-# Get product details
-klarnacomopenai products get <product-id>
-
-# List categories
-klarnacomopenai products categories
-```
-
-### Shopping
-
-```bash
-# Create shopping session
-klarnacomopenai shopping create --locale en-US
-
-# Get session details
-klarnacomopenai shopping session <session-id>
-
-# Add product to cart
-klarnacomopenai shopping add-to-cart <session-id> --product <product-id> --quantity 2
-```
-
-### Recommendations
-
-```bash
-# Get recommendations
-klarnacomopenai recommendations get --product-ids "id1,id2,id3"
-
-# Get trending products
-klarnacomopenai recommendations trending --category electronics --limit 10
-
-# Get similar products
-klarnacomopenai recommendations similar <product-id> --limit 5
+klarnacomopenai call            # Make API call
+klarnacomopenai call --json     # JSON output
 ```
 
 ## JSON Output
 
-All commands support `--json` for machine-readable output:
+All commands support `--json` for structured output.
 
-```bash
-# Search products as JSON
-klarnacomopenai products search --query "laptop" --json
+## API Documentation
 
-# Pipe to jq for filtering
-klarnacomopenai products search --query "laptop" --json | jq '.[] | select(.price < 1000)'
+Base URL: `https://www.klarna.com/us/shopping`
 
-# Get trending as JSON
-klarnacomopenai recommendations trending --json
-```
+For full API documentation, visit the official docs.
 
-## Examples
+## Why CLI > MCP?
 
-### Find affordable laptops
+No server to run. No protocol overhead. Just install and go.
 
-```bash
-klarnacomopenai products search \
-  --query "laptop" \
-  --min-price 500 \
-  --max-price 1200 \
-  --size 20
-```
-
-### Get product recommendations
-
-```bash
-# Get recommendations based on products
-klarnacomopenai recommendations get --product-ids "abc123,def456" --limit 10
-```
-
-### Create a shopping session
-
-```bash
-# Create session
-SESSION_ID=$(klarnacomopenai shopping create --json | jq -r '.id')
-
-# Add products to cart
-klarnacomopenai shopping add-to-cart $SESSION_ID --product "product-123" --quantity 1
-```
-
-## Contributing
-
-Issues and pull requests are welcome at [github.com/ktmcp-cli/klarnacomopenai](https://github.com/ktmcp-cli/klarnacomopenai).
+- **Simpler** — Just a binary you call directly
+- **Composable** — Pipe to `jq`, `grep`, `awk`
+- **Scriptable** — Works in cron jobs, CI/CD, shell scripts
 
 ## License
 
-MIT — see [LICENSE](LICENSE) for details.
-
----
-
-Part of the [KTMCP CLI](https://killthemcp.com) project — replacing MCPs with simple, composable CLIs.
+MIT — Part of the [Kill The MCP](https://killthemcp.com) project.

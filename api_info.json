@@ -1,0 +1,15 @@
+{
+  "slug": "klarnacomopenai",
+  "title": "Open AI Klarna product Api",
+  "description": "",
+  "base_url": "https://www.klarna.com/us/shopping",
+  "endpoints": [
+    {
+      "path": "/public/openai/v0/products",
+      "method": "GET",
+      "operation_id": "productsUsingGET",
+      "summary": "API for fetching Klarna product information"
+    }
+  ],
+  "spec_url": "https://api.apis.guru/v2/specs/klarna.com/openai/v0/openapi.json"
+}
